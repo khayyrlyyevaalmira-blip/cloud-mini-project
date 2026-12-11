@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тапсырмалар тізімі</title>
+</head>
+<body>
+    <h1>Менің тапсырмаларым</h1>
+    <p>Күнделікті оқу жоспарымды осы бетте жүргіземін.</p>
+
+    <form method="post">
+        <label for="title">Жаңа тапсырма</label>
+        <input id="title" name="title" required>
+        <button type="submit">Қосу</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {% if task.done %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+                <form method="post" action="{{ url_for('done', task_id=loop.index0) }}">
+                    <button type="submit">Орындалды</button>
+                </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('delete', task_id=loop.index0) }}">
+                <button type="submit">Жою</button>
+            </form>
+        </li>
+        {% else %}
+        <li>Әзірге тапсырма жоқ.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
